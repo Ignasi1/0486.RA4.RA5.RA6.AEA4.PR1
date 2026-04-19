@@ -1,0 +1,6 @@
+prat\dam\aea4\pr1\web\model\domain\VisitaMedica.class
+prat\dam\aea4\pr1\web\model\service\IVisitaMedicaService.class
+prat\dam\aea4\pr1\web\model\repository\VisitaMedicaRepository.class
+prat\dam\aea4\pr1\web\Application.class
+prat\dam\aea4\pr1\web\controllers\VisitaMedicaController.class
+prat\dam\aea4\pr1\web\model\service\VisitaMedicaService.class

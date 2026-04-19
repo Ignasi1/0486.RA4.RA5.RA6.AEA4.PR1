@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:insert="fragments/head"></th:block>
+</head>
+<body>
+  <div class="container">
+    <th:block th:insert="fragments/capcalera :: div"></th:block>
+
+    <h3>Editar visita medica</h3>
+    <form th:object="${key_visita_formulari}" method="post" th:action="@{/visites/GuardarVisita}">
+      <input type="hidden" th:field="*{idVisita}">
+
+      <div class="form-group">
+        <label class="prat-label">Nom pacient</label>
+        <input type="text" th:field="*{nomPacient}" maxlength="40" required>
+      </div>
+
+      <div class="form-group">
+        <label class="prat-label">Nom metge</label>
+        <input type="text" th:field="*{nomMetge}" maxlength="40" required>
+      </div>
+
+      <div class="form-group">
+        <label class="prat-label">Data</label>
+        <input type="date" th:field="*{data}" required>
+      </div>
+
+      <div class="form-group">
+        <label class="prat-label">Diagnostic</label>
+        <textarea th:field="*{diagnostic}" maxlength="250" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-outline-success">Guardar</button>
+      <a class="btn btn-outline-danger" th:href="@{/visites/crudVisites}" role="button">Descartar</a>
+    </form>
+  </div>
+
+  <footer>
+    <th:block th:insert="fragments/peu :: div"></th:block>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:insert="fragments/head"></th:block>
+</head>
+<body>
+  <div class="container">
+    <th:block th:insert="fragments/capcalera :: div"></th:block>
+
+    <h2>Llista de visites mediques</h2>
+
+    <div class="prat-table-scroll">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Pacient</th>
+            <th>Metge</th>
+            <th>Data</th>
+            <th>Diagnostic</th>
+            <th colspan="3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="visita : ${key_llista_visites}">
+            <td th:text="${visita.idVisita}"></td>
+            <td th:text="${visita.nomPacient}"></td>
+            <td th:text="${visita.nomMetge}"></td>
+            <td th:text="${visita.data}"></td>
+            <td th:text="${visita.diagnostic}"></td>
+            <td>
+              <a class="btn btn-outline-info" th:href="@{/visites/ConsultaVisita/{id}(id=${visita.idVisita})}" role="button">Veure</a>
+              <a class="btn btn-outline-warning" th:href="@{/visites/ModificaVisita/{id}(id=${visita.idVisita})}" role="button">Editar</a>
+              <a class="btn btn-outline-danger" th:href="@{/visites/EliminaVisita/{id}(id=${visita.idVisita})}" role="button"
+                 onclick="return confirm('Confirma que vols eliminar aquesta visita?');">Eliminar</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <a class="btn btn-outline-primary" th:href="@{/visites/NovaVisita}">Alta de visita</a>
+  </div>
+
+  <footer>
+    <th:block th:insert="fragments/peu :: div"></th:block>
+  </footer>
+</body>
+</html>
